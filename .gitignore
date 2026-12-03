@@ -30,3 +30,9 @@ yarn.lock
 
 /docker_containers/production/shibboleth_sp/shibboleth/sp-key.pem
 /docker_containers/production/shibboleth_sp/shibboleth/sp-cert.pem
+
+# Commercially licensed fonts (Font Awesome 5 Pro, Radnika Next) must not be
+# committed to this public repository. Supply your own licensed copies locally.
+/public/webfonts/fa-*
+/public/webfonts/RadnikaNext-*
+/app/assets/fonts/RadnikaNext-*
