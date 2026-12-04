@@ -2,6 +2,8 @@
 
 > **Project status: retired.** The [RISE & SHINE project](https://www.mpiwg-berlin.mpg.de/research/projects/rise-and-shine-research-infrastructure-study-eurasia) at the Max Planck Institute for the History of Science (MPIWG) has ended. This repository is kept for reference and is no longer maintained: issues and pull requests will not be answered. The hosted RISE services at `rise.mpiwg-berlin.mpg.de` may no longer be available.
 
+> **Security: do not deploy as-is.** This application depends on software with known, unpatched vulnerabilities, and the hosted RISE deployment was shut down for this reason. It runs on Rails 5.2.1.1, which reached end of life in June 2022 (affected by e.g. CVE-2019-5418), on Ruby 2.5, which is end of life and affected by Ruby2Shell (CVE-2026-132825 / GHSA-34m4-m9fh-gqp5) with no fix available, and behind an nginx proxy with HTTP/2 enabled on an unpinned `nginx:alpine` image (CVE-2026-123007 and CVE-2026-123633 affect builds older than nginx 1.30.7 / 1.31.9). Upgrade Ruby, Rails and nginx before running this code anywhere reachable from the internet.
+
 The RISE platform of the Max Planck Institute for the History of Science (Department III). It is the Ruby on Rails application behind `rise.mpiwg-berlin.mpg.de`. It catalogues collections and resources from many resource providers, handles users, organisations and access rights (including Shibboleth/SAML login, see [README-Shibboleth.md](README-Shibboleth.md)), and exposes them through the SHINE API (definitions in [`api_definitions/`](api_definitions/) and [`swagger/`](swagger/)).
 
 ## Development setup
