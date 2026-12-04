@@ -6,6 +6,12 @@
 
 The RISE platform of the Max Planck Institute for the History of Science (Department III). It is the Ruby on Rails application behind `rise.mpiwg-berlin.mpg.de`. It catalogues collections and resources from many resource providers, handles users, organisations and access rights (including Shibboleth/SAML login, see [README-Shibboleth.md](README-Shibboleth.md)), and exposes them through the SHINE API (definitions in [`api_definitions/`](api_definitions/) and [`swagger/`](swagger/)).
 
+## Architecture
+
+<p align="center"><img src="docs/architecture.svg" alt="RISE and SHINE architecture: SHINE-compatible providers serve research tools directly or through a RISE middleware instance, whose API mapper translates GitHub repositories and other APIs into SHINE" width="860"></p>
+
+Research tools (SHINE consumers) get their texts through the SHINE API. A provider that implements SHINE itself can serve research tools directly, or be catalogued by a RISE middleware instance. For sources that don't speak SHINE, such as GitHub repositories (Kanseki Repository, Esukhia) or collections with their own API (Perseus, DTS-based collections), the middleware's API mapper translates their API into SHINE; the mappers live in [`app/services/`](app/services/). The middleware also keeps the catalogue, the users and the access rights, so licensed resources are only served to authorised users.
+
 ## Development setup
 
 You need Docker. Clone the repository and run, in the application folder:
